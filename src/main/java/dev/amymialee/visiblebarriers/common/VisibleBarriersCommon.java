@@ -30,20 +30,21 @@ public class VisibleBarriersCommon implements ModInitializer {
     public static final String MOD_ID = "visiblebarriers";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
     // Custom Items
-    public static final BlockItem MOVING_PISTON_BLOCK_ITEM = registerBlockItem(Blocks.MOVING_PISTON, "Moving Piston", "moving_piston");
-    public static final BlockItem AIR_BLOCK_ITEM = registerBlockItem(Blocks.AIR, "Air", "air");
-    public static final BlockItem CAVE_AIR_BLOCK_ITEM = registerBlockItem(Blocks.CAVE_AIR, "Cave Air", "cave_air");
-    public static final BlockItem VOID_AIR_BLOCK_ITEM = registerBlockItem(Blocks.VOID_AIR, "Void Air", "void_air");
-    public static final BlockItem END_PORTAL_BLOCK_ITEM = registerBlockItem(Blocks.END_PORTAL, "End Portal", "end_portal");
-    public static final BlockItem END_GATEWAY_BLOCK_ITEM = registerBlockItem(Blocks.END_GATEWAY, "End Gateway", "end_gateway");
-    public static final BlockItem BUBBLE_COLUMN_BLOCK_ITEM = registerBlockItem(Blocks.BUBBLE_COLUMN, "Bubble Column", "bubble_column");
-    public static final BlockItem NETHER_PORTAL = registerBlockItem(Blocks.NETHER_PORTAL, "Nether Portal", "nether_portal");
-    public static final BlockItem FROSTED_ICE = registerBlockItem(Blocks.FROSTED_ICE, "Frosted Ice", "frosted_ice");
-    public static final BlockItem WATER = registerBlockItem(Blocks.WATER, "Water", "water");
-    public static final BlockItem LAVA = registerBlockItem(Blocks.LAVA, "Lava", "lava");
-    public static final BlockItem LAVA_CAULDRON = registerBlockItem(Blocks.LAVA_CAULDRON, "Lava Cauldron", "lava_cauldron");
-    public static final BlockItem POWDER_SNOW_CAULDRON = registerBlockItem(Blocks.POWDER_SNOW_CAULDRON, "Powder Snow Cauldron", "powder_snow_cauldron");
-    public static final BlockItem WATER_CAULDRON = registerBlockItem(Blocks.WATER_CAULDRON, "Water Cauldron", "water_cauldron");
+    // Item names reuse the vanilla block name, so they are translated by the client instead of being hardcoded in English.
+    public static final BlockItem MOVING_PISTON_BLOCK_ITEM = registerBlockItem(Blocks.MOVING_PISTON, "moving_piston");
+    public static final BlockItem AIR_BLOCK_ITEM = registerBlockItem(Blocks.AIR, "air");
+    public static final BlockItem CAVE_AIR_BLOCK_ITEM = registerBlockItem(Blocks.CAVE_AIR, "cave_air");
+    public static final BlockItem VOID_AIR_BLOCK_ITEM = registerBlockItem(Blocks.VOID_AIR, "void_air");
+    public static final BlockItem END_PORTAL_BLOCK_ITEM = registerBlockItem(Blocks.END_PORTAL, "end_portal");
+    public static final BlockItem END_GATEWAY_BLOCK_ITEM = registerBlockItem(Blocks.END_GATEWAY, "end_gateway");
+    public static final BlockItem BUBBLE_COLUMN_BLOCK_ITEM = registerBlockItem(Blocks.BUBBLE_COLUMN, "bubble_column");
+    public static final BlockItem NETHER_PORTAL = registerBlockItem(Blocks.NETHER_PORTAL, "nether_portal");
+    public static final BlockItem FROSTED_ICE = registerBlockItem(Blocks.FROSTED_ICE, "frosted_ice");
+    public static final BlockItem WATER = registerBlockItem(Blocks.WATER, "water");
+    public static final BlockItem LAVA = registerBlockItem(Blocks.LAVA, "lava");
+    public static final BlockItem LAVA_CAULDRON = registerBlockItem(Blocks.LAVA_CAULDRON, "lava_cauldron");
+    public static final BlockItem POWDER_SNOW_CAULDRON = registerBlockItem(Blocks.POWDER_SNOW_CAULDRON, "powder_snow_cauldron");
+    public static final BlockItem WATER_CAULDRON = registerBlockItem(Blocks.WATER_CAULDRON, "water_cauldron");
 
     @Override
     public void onInitialize() {
@@ -78,9 +79,9 @@ public class VisibleBarriersCommon implements ModInitializer {
         return stack;
     }
 
-    private static BlockItem registerBlockItem(Block block, String itemName, String... path) {
+    private static BlockItem registerBlockItem(Block block, String... path) {
         var key = ResourceKey.create(Registries.ITEM, id(path));
-        return Registry.register(BuiltInRegistries.ITEM, key.identifier(), new PolymerBlockItem(block, new Item.Properties().setId(key).rarity(Rarity.EPIC).overrideDescription(itemName), Items.STRUCTURE_BLOCK, true) {
+        return Registry.register(BuiltInRegistries.ITEM, key.identifier(), new PolymerBlockItem(block, new Item.Properties().setId(key).rarity(Rarity.EPIC).overrideDescription(block.getDescriptionId()), Items.STRUCTURE_BLOCK, true) {
 
             @Override
             public @Nullable Identifier getPolymerItemModel(ItemStack stack, PacketContext context, HolderLookup.Provider lookup) {
